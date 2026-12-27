@@ -2,7 +2,6 @@
 const html=document.documentElement,intro=document.querySelector('#intro');
 if(!html.classList.contains('intro')){intro.remove();return}
 history.scrollRestoration='manual';
-scrollTo(0,0);
 const canvas=document.querySelector('#stars'),ctx=canvas.getContext('2d');
 const size=()=>{canvas.width=innerWidth;canvas.height=innerHeight};
 size();
@@ -30,10 +29,12 @@ const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListene
   speed=5;
   await wait(1100);
   intro.classList.add('leave');
-  await wait(1400);
+  await wait(600);
+  html.classList.add('mid');
+  await wait(1500);
   cancelAnimationFrame(frame);
   removeEventListener('resize',size);
   intro.remove();
-  html.classList.remove('intro');
+  html.classList.remove('intro','mid');
 })();
 })();
